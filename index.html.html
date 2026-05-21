@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>High Flow Hero — NHFT Education Module</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --teal-mid: #1D9E75;
+    --teal-dark: #085041;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --coral-mid: #F0997B;
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --blue-mid: #378ADD;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --red: #A32D2D;
+    --red-light: #FCEBEB;
+    --green: #3B6D11;
+    --green-light: #EAF3DE;
+    --green-mid: #639922;
+    --gray-50: #F8F7F4;
+    --gray-100: #EEECEA;
+    --gray-300: #C4C2BB;
+    --gray-500: #888780;
+    --gray-700: #444441;
+    --gray-900: #1A1A18;
+    --white: #FFFFFF;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-900);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── TOP NAV ── */
+  .topnav {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-100);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+  }
+  .topnav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 600; color: var(--teal-dark);
+  }
+  .topnav-logo .lung-icon {
+    width: 32px; height: 32px;
+    background: var(--teal);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 16px;
+  }
+  .topnav-meta {
+    font-size: 12px; color: var(--gray-500);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── LAYOUT ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* ── HOME PAGE ── */
+  .hero {
+    background: var(--teal-dark);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '🫁';
+    position: absolute;
+    right: 2rem; top: 50%;
+    transform: translateY(-50%);
+    font-size: 80px;
+    opacity: 0.15;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.85);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: 30px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+  .hero p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    max-width: 380px;
+    line-height: 1.65;
+  }
+  .hero-pills {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.25rem;
+  }
+  .hero-pill {
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.8);
+    font-size: 12px; padding: 4px 12px;
+    border-radius: 999px; border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .modes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .mode-card {
+    background: var(--white);
+    border: 1.5px solid var(--gray-100);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+  .mode-card:hover {
+    border-color: var(--teal-mid);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+  .mode-card:active { transform: translateY(0); }
+  .mode-card.full-width { grid-column: span 2; }
+  .mode-card.highlight { border-color: var(--blue-mid); }
+  .mode-card.highlight::after {
+    content: 'NEW';
+    position: absolute; top: 12px; right: 12px;
+    background: var(--blue-light);
+    color: var(--blue);
+    font-size: 9px; font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 2px 8px; border-radius: 999px;
+    font-family: 'DM Mono', monospace;
+  }
+  .mode-icon {
+    width: 40px; height: 40px;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 0.75rem;
+  }
+  .mode-icon.teal { background: var(--teal-light); }
+  .mode-icon.coral { background: var(--coral-light); }
+  .mode-icon.blue { background: var(--blue-light); }
+  .mode-icon.amber { background: var(--amber-light); }
+  .mode-name {
+    font-size: 14px; font-weight: 600;
+    color: var(--gray-900); margin-bottom: 3px;
+  }
+  .mode-desc { font-size: 12px; color: var(--gray-500); line-height: 1.4; }
+
+  .ward-tag {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-md);
+    padding: 0.875rem 1rem;
+    margin-top: 1.5rem;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; color: var(--gray-500);
+  }
+  .ward-tag strong { color: var(--gray-700); }
+
+  /* ── GAME SCREENS ── */
+  .game-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+  .back-btn {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--gray-500);
+    background: none; border: none; cursor: pointer;
+    padding: 6px 0; font-family: 'DM Sans', sans-serif;
+    transition: color 0.15s;
+  }
+  .back-btn:hover { color: var(--teal); }
+  .game-meta {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .lives-display { font-size: 16px; letter-spacing: 2px; }
+  .score-chip {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 13px; font-weight: 500;
+    color: var(--gray-500);
+    font-family: 'DM Mono', monospace;
+  }
+  .score-chip span { color: var(--gray-900); }
+
+  .game-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-xl);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .progress-track {
+    height: 3px;
+    background: var(--gray-100);
+    border-radius: 2px;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 3px;
+    background: var(--teal-mid);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+  .progress-fill.coral { background: var(--coral); }
+
+  .step-label {
+    font-size: 11px;
+    color: var(--gray-500);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  /* ── PATIENT CARD ── */
+  .patient-block {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    border-left: 4px solid var(--teal-mid);
+  }
+  .patient-block.coral-accent { border-left-color: var(--coral); }
+  .patient-block.blue-accent { border-left-color: var(--blue-mid); }
+  .patient-name {
+    font-size: 15px; font-weight: 600;
+    color: var(--gray-900); margin-bottom: 6px;
+  }
+  .vitals-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .vbadge {
+    display: inline-flex; align-items: center;
+    font-size: 11px; font-weight: 500;
+    padding: 3px 10px; border-radius: 999px;
+    font-family: 'DM Mono', monospace;
+  }
+  .vb-red { background: var(--red-light); color: var(--red); }
+  .vb-amber { background: var(--amber-light); color: var(--amber); }
+  .vb-green { background: var(--green-light); color: var(--green); }
+  .vb-blue { background: var(--blue-light); color: var(--blue); }
+
+  /* ── QUESTION ── */
+  .question-text {
+    font-size: 16px; font-weight: 500;
+    color: var(--gray-900);
+    margin-bottom: 1.25rem;
+    line-height: 1.55;
+  }
+  .context-note {
+    background: var(--blue-light);
+    border-radius: var(--radius-sm);
+    padding: 0.625rem 0.875rem;
+    font-size: 13px;
+    color: var(--blue);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+    border-left: 3px solid var(--blue-mid);
+  }
+
+  /* ── OPTIONS ── */
+  .options-list { display: flex; flex-direction: column; gap: 8px; }
+  .opt {
+    background: var(--white);
+    border: 1.5px solid var(--gray-100);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    font-size: 14px;
+    color: var(--gray-700);
+    cursor: pointer;
+    text-align: left;
+    line-height: 1.5;
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.12s, background 0.12s;
+    width: 100%;
+  }
+  .opt:hover:not(:disabled) {
+    border-color: var(--teal-mid);
+    background: var(--teal-light);
+    color: var(--teal-dark);
+  }
+  .opt:disabled { cursor: default; }
+  .opt.correct {
+    border-color: var(--green-mid);
+    background: var(--green-light);
+    color: var(--green);
+    font-weight: 500;
+  }
+  .opt.wrong {
+    border-color: var(--red);
+    background: var(--red-light);
+    color: var(--red);
+  }
+
+  /* ── FEEDBACK ── */
+  .feedback {
+    margin-top: 1rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    line-height: 1.6;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct {
+    background: var(--green-light);
+    color: var(--green);
+    border-left: 3px solid var(--green-mid);
+  }
+  .feedback.wrong {
+    background: var(--red-light);
+    color: var(--red);
+    border-left: 3px solid var(--red);
+  }
+  .feedback.info {
+    background: var(--blue-light);
+    color: var(--blue);
+    border-left: 3px solid var(--blue-mid);
+  }
+
+  /* ── NEXT BUTTON ── */
+  .continue-btn {
+    margin-top: 1rem;
+    background: var(--teal-dark);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 0.625rem 1.5rem;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.15s, transform 0.1s;
+    display: none;
+  }
+  .continue-btn.show { display: inline-block; }
+  .continue-btn:hover { background: var(--teal); }
+  .continue-btn:active { transform: scale(0.98); }
+  .continue-btn.coral-btn { background: var(--coral); }
+  .continue-btn.coral-btn:hover { background: #b84a22; }
+
+  /* ── ALERT BANNERS ── */
+  .retrieval-banner {
+    background: var(--blue-light);
+    border: 1px solid #B5D4F4;
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 13px;
+    color: var(--blue);
+    line-height: 1.5;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .warning-banner {
+    background: var(--amber-light);
+    border: 1px solid #FAC775;
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 13px;
+    color: var(--amber);
+    line-height: 1.5;
+  }
+  .scenario-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 600;
+    padding: 3px 12px; border-radius: 999px;
+    margin-bottom: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .tag-coral { background: var(--coral-light); color: var(--coral); }
+  .tag-blue { background: var(--blue-light); color: var(--blue); }
+  .tag-teal { background: var(--teal-light); color: var(--teal); }
+
+  /* ── SETUP DRAG ── */
+  .slots-area { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1rem; }
+  .slot-box {
+    min-height: 44px;
+    border: 1.5px dashed var(--gray-300);
+    border-radius: var(--radius-md);
+    display: flex; align-items: center;
+    padding: 8px 12px;
+    font-size: 13px; color: var(--gray-500);
+    cursor: pointer;
+    background: var(--gray-50);
+    transition: border-color 0.12s, background 0.12s;
+    gap: 10px;
+  }
+  .slot-box:hover { border-color: var(--teal-mid); background: var(--teal-light); }
+  .slot-box.filled {
+    border-style: solid; border-color: var(--gray-300);
+    background: var(--white); color: var(--gray-900);
+  }
+  .slot-box.slot-ok { border-color: var(--green-mid); background: var(--green-light); color: var(--green); }
+  .slot-box.slot-bad { border-color: var(--red); background: var(--red-light); color: var(--red); }
+  .slot-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    background: var(--gray-100);
+    color: var(--gray-500);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .tiles-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; }
+  .tile-chip {
+    background: var(--white);
+    border: 1.5px solid var(--gray-100);
+    border-radius: var(--radius-md);
+    padding: 6px 14px;
+    font-size: 13px; color: var(--gray-700);
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+    line-height: 1.4;
+  }
+  .tile-chip:hover { border-color: var(--teal-mid); background: var(--teal-light); color: var(--teal-dark); }
+  .tile-chip.selected { border-color: var(--teal-mid); background: var(--teal-light); color: var(--teal-dark); outline: 2px solid var(--teal-mid); }
+  .tile-chip.used { opacity: 0.25; pointer-events: none; }
+
+  /* ── END SCREEN ── */
+  .end-wrap {
+    text-align: center;
+    padding: 3rem 1.5rem 2rem;
+  }
+  .end-medal { font-size: 64px; margin-bottom: 1rem; display: block; }
+  .end-title { font-size: 26px; font-weight: 600; margin-bottom: 0.5rem; }
+  .end-score {
+    font-size: 42px; font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    margin: 0.5rem 0;
+  }
+  .end-score.teal { color: var(--teal); }
+  .end-score.coral { color: var(--coral); }
+  .end-msg {
+    font-size: 14px; color: var(--gray-500);
+    max-width: 400px; margin: 0.75rem auto 2rem;
+    line-height: 1.65;
+  }
+  .end-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .end-btn {
+    background: var(--white);
+    border: 1.5px solid var(--gray-100);
+    border-radius: var(--radius-md);
+    padding: 0.625rem 1.5rem;
+    font-size: 14px; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    color: var(--gray-700);
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .end-btn:hover { border-color: var(--teal-mid); background: var(--teal-light); color: var(--teal-dark); }
+  .end-btn.primary {
+    background: var(--teal-dark); color: white;
+    border-color: var(--teal-dark);
+  }
+  .end-btn.primary:hover { background: var(--teal); border-color: var(--teal); }
+
+  /* ── FOOTER ── */
+  .module-footer {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    font-size: 12px;
+    color: var(--gray-300);
+    font-family: 'DM Mono', monospace;
+  }
+  .module-footer strong { color: var(--gray-500); }
+
+  @media (max-width: 520px) {
+    .modes-grid { grid-template-columns: 1fr; }
+    .mode-card.full-width { grid-column: span 1; }
+    .hero h1 { font-size: 24px; }
+    .container { padding: 1.5rem 1rem 3rem; }
+    .topnav { padding: 0 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-logo">
+    <div class="lung-icon">🫁</div>
+    High Flow Hero
+  </div>
+  <div class="topnav-meta">Children's Sunshine Ward · West Moreton Health</div>
+</nav>
+
+<!-- ══ HOME ══ -->
+<div id="page-home" class="page active">
+  <div class="container">
+    <div class="hero">
+      <div class="hero-tag">NHFT Education Module · 2025</div>
+      <h1>High Flow Hero</h1>
+      <p>Test your Nasal High Flow Therapy knowledge. Five interactive challenges — from equipment set-up to real patient scenarios.</p>
+      <div class="hero-pills">
+        <span class="hero-pill">Airvo™ 2 & 3</span>
+        <span class="hero-pill">CHQ-GDL-70025 aligned</span>
+        <span class="hero-pill">New grad ready</span>
+      </div>
+    </div>
+
+    <div class="modes-grid">
+      <button class="mode-card" onclick="launch('quiz')">
+        <div class="mode-icon teal">🧠</div>
+        <div class="mode-name">Knowledge quiz</div>
+        <div class="mode-desc">10 rapid-fire NHFT questions with lives</div>
+      </button>
+      <button class="mode-card" onclick="launch('setup')">
+        <div class="mode-icon amber">⚙️</div>
+        <div class="mode-name">Airvo set-up</div>
+        <div class="mode-desc">Put the 6 set-up steps in the right order</div>
+      </button>
+      <button class="mode-card" onclick="launch('scenario')">
+        <div class="mode-icon teal">🍼</div>
+        <div class="mode-name">Willow — bronchiolitis</div>
+        <div class="mode-desc">4-month-old bronchiolitis scenario from admission to weaning</div>
+      </button>
+      <button class="mode-card highlight" onclick="launch('asthma')">
+        <div class="mode-icon coral">🚁</div>
+        <div class="mode-name">Liam — severe asthma</div>
+        <div class="mode-desc">7-year-old, retrieval pending — keep him stable</div>
+      </button>
+      <button class="mode-card full-width" onclick="launch('cannula')">
+        <div class="mode-icon blue">🐬</div>
+        <div class="mode-name">Cannula match</div>
+        <div class="mode-desc">5 patients — match the right Optiflow prong and Airvo mode every time</div>
+      </button>
+    </div>
+
+    <div class="ward-tag">
+      <span>📋</span>
+      <span><strong>Aligned to:</strong> CHQ-GDL-70025 V7.0 (November 2025) · Airvo™ 2 &amp; Airvo™ 3 · For use alongside face-to-face competency assessment</span>
+    </div>
+  </div>
+  <div class="module-footer">Children's Sunshine Ward · West Moreton Health · 2025 · Review 2027</div>
+</div>
+
+<!-- ══ QUIZ ══ -->
+<div id="page-quiz" class="page">
+  <div class="container">
+    <div class="game-topbar">
+      <button class="back-btn" onclick="goHome()">← Back to menu</button>
+      <div class="game-meta">
+        <span class="lives-display" id="q-lives"></span>
+        <span class="score-chip">Score <span id="q-score">0</span></span>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="progress-track"><div class="progress-fill" id="q-prog" style="width:10%"></div></div>
+      <div class="step-label" id="q-counter">Question 1 of 10</div>
+      <div id="q-patient" style="display:none" class="patient-block blue-accent"></div>
+      <div class="question-text" id="q-text"></div>
+      <div class="options-list" id="q-opts"></div>
+      <div class="feedback" id="q-feedback"></div>
+      <button class="continue-btn" id="q-next" onclick="nextQ()">Next question →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SETUP ══ -->
+<div id="page-setup" class="page">
+  <div class="container">
+    <div class="game-topbar">
+      <button class="back-btn" onclick="goHome()">← Back to menu</button>
+      <span class="score-chip">Placed: <span id="su-count">0</span>/6</span>
+    </div>
+    <div class="game-card">
+      <div class="step-label">Airvo™ 2 set-up — tap a tile, then tap a step slot</div>
+      <div class="question-text" style="margin-bottom:1rem;">Put the Airvo™ 2 set-up steps in the correct order from start to finish.</div>
+      <div class="slots-area" id="su-slots"></div>
+      <div class="step-label" style="margin-bottom:0.5rem;">Available steps — tap to select</div>
+      <div class="tiles-pool" id="su-tiles"></div>
+      <div class="feedback" id="su-feedback"></div>
+      <button class="continue-btn show" id="su-check" onclick="checkSetup()">Check my order</button>
+      <button class="continue-btn" id="su-retry" onclick="resetSetup()" style="display:none">Try again</button>
+      <button class="continue-btn" id="su-home" onclick="goHome()" style="display:none; background:var(--gray-500)">Back to menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WILLOW SCENARIO ══ -->
+<div id="page-scenario" class="page">
+  <div class="container">
+    <div class="game-topbar">
+      <button class="back-btn" onclick="goHome()">← Back to menu</button>
+      <div class="game-meta">
+        <span class="lives-display" id="sc-lives"></span>
+        <span class="score-chip">Score <span id="sc-score">0</span></span>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="progress-track"><div class="progress-fill" id="sc-prog" style="width:0%"></div></div>
+      <div id="sc-content"></div>
+      <div class="feedback" id="sc-feedback"></div>
+      <button class="continue-btn" id="sc-next" onclick="nextSc()">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LIAM / ASTHMA SCENARIO ══ -->
+<div id="page-asthma" class="page">
+  <div class="container">
+    <div class="game-topbar">
+      <button class="back-btn" onclick="goHome()">← Back to menu</button>
+      <div class="game-meta">
+        <span class="lives-display" id="as-lives"></span>
+        <span class="score-chip">Score <span id="as-score">0</span></span>
+      </div>
+    </div>
+    <div class="game-card">
+      <div class="progress-track"><div class="progress-fill coral" id="as-prog" style="width:0%"></div></div>
+      <div class="step-label" id="as-counter"></div>
+      <div id="as-content"></div>
+      <div class="feedback" id="as-feedback"></div>
+      <button class="continue-btn coral-btn" id="as-next" onclick="nextAs()">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CANNULA MATCH ══ -->
+<div id="page-cannula" class="page">
+  <div class="container">
+    <div class="game-topbar">
+      <button class="back-btn" onclick="goHome()">← Back to menu</button>
+      <span class="score-chip">Score <span id="cn-score">0</span>/5</span>
+    </div>
+    <div class="game-card">
+      <div class="step-label" id="cn-counter">Patient 1 of 5</div>
+      <div class="question-text" id="cn-q"></div>
+      <div class="options-list" id="cn-opts"></div>
+      <div class="feedback" id="cn-feedback"></div>
+      <button class="continue-btn" id="cn-next" onclick="nextCn()">Next patient →</button>
+      <button class="continue-btn" id="cn-end" onclick="endGame('cannula')" style="display:none">See results</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ END SCREEN ══ -->
+<div id="page-end" class="page">
+  <div class="container">
+    <div class="game-card">
+      <div class="end-wrap">
+        <span class="end-medal" id="end-medal"></span>
+        <div class="end-title" id="end-title"></div>
+        <div class="end-score" id="end-score"></div>
+        <div class="end-msg" id="end-msg"></div>
+        <div class="end-btns">
+          <button class="end-btn primary" onclick="goHome()">Back to menu</button>
+          <button class="end-btn" onclick="restartCurrent()">Play again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="module-footer">Children's Sunshine Ward · West Moreton Health · 2025</div>
+</div>
+
+<script>
+var currentMode = '';
+var qIdx=0, qScore=0, qLives=3;
+var scIdx=0, scScore=0, scLives=3;
+var asIdx=0, asScore=0, asLives=3;
+var cnIdx=0, cnScore=0;
+var suSelected=null, suSelectedStep=null, suFilled=[];
+
+/* ─── DATA ─── */
+var quizQs = [
+  { q:"What is the standard starting flow rate for a 6 kg infant?",
+    patient:{name:"Baby Riley — 6 kg, 3 months",vitals:[["SpO₂ 88%","red"],["RR 62","red"],["HR 165","red"]]},
+    opts:["6 L/min","12 L/min","2 L/min","18 L/min"], a:1,
+    ex:"Flow = 2 L/kg/min. So 6 kg × 2 = 12 L/min. This is the standard starting dose, prescribed by the MO." },
+  { q:"The nasal prong should fill approximately what percentage of the nare opening?",
+    opts:["25%","50%","75%","100% — full seal"], a:1,
+    ex:"50% — a clear gap must be visible. Full occlusion increases pressure unpredictably and risks inadvertent CPAP-level pressures." },
+  { q:"A child is using an Infant (Octopus) purple cannula on the Airvo™ 2. What mode must be selected?",
+    opts:["Adult mode","Junior mode","Neonatal mode","High-flow mode"], a:1,
+    ex:"Junior mode for Infant and Paediatric (Turtle) cannulae. Adult mode is for Junior (Dolphin) and Adult cannulae only." },
+  { q:"Which of the following is a CONTRAINDICATION to NHFT?",
+    opts:["Bronchiolitis in a 4-month-old","Viral wheeze with SpO₂ 88%","Untreated significant pneumothorax","Chronic lung disease"], a:2,
+    ex:"Untreated significant pneumothorax — positive pressure could worsen it. The others are potential indications for NHFT." },
+  { q:"A child is on maximum flow with FiO₂ > 60% for 35 minutes. What do you do?",
+    opts:["Increase flow beyond 3 L/kg/min and wait","Continue monitoring — 35 min is not long enough","Notify the treating MO and consider PICU review","Reduce flow and start weaning"], a:2,
+    ex:"FiO₂ > 40% for > 30 min or max flow for > 30 min are escalation triggers. Notify immediately and consider PICU review." },
+  { q:"When weaning NHFT, what do you reduce FIRST?",
+    opts:["Flow rate","FiO₂","Temperature","Either — order doesn't matter"], a:1,
+    ex:"Always wean FiO₂ first in 5% increments. Once FiO₂ reaches 21% and SpO₂ is stable, you can cease flow." },
+  { q:"The Airvo™ 2 has no internal battery. Where are external battery packs stored?",
+    opts:["Ward store room","Pharmacy","Emergency and PICU","Nurse manager's office"], a:2,
+    ex:"External batteries are held in Emergency and PICU. Always secure one before transporting a patient on Airvo™ 2." },
+  { q:"Which mechanism of NHFT flushes CO₂-rich gas from the nasopharynx before the next breath?",
+    opts:["Dynamic PEEP effect","Heated humidification","Dead space washout","Upper airway resistance reduction"], a:2,
+    ex:"Dead space washout — the continuous high flow flushes CO₂ from the nasopharynx, reducing CO₂ rebreathing." },
+  { q:"For an infant under 1 year starting NHFT, what is strongly recommended BEFORE commencing therapy?",
+    opts:["IV cannula","NGT insertion for gastric decompression","Chest X-ray","Blood gas sampling"], a:1,
+    ex:"NGT insertion is strongly recommended for infants < 1 year. NHFT can cause inadvertent air swallowing and gastric distension." },
+  { q:"A child on NHFT becomes drowsy and less responsive. What is your FIRST action?",
+    opts:["Increase flow and monitor","Reduce FiO₂ and wait 10 minutes","Assess immediately and escalate to the treating team","Document and notify at handover"], a:2,
+    ex:"Decreased consciousness from baseline = immediate escalation trigger. Assess now, notify the treating team — do not wait." }
+];
+
+var setupSteps = [
+  "Assemble water chamber — remove blue caps, attach plastic elbows, slide in until it clicks",
+  "Spike sterile water bag, open vent cap — water flows automatically",
+  "Connect heated circuit tubing to the Airvo™ 2 circuit port",
+  "Attach appropriately sized nasal prongs to the heated circuit",
+  "Power on, confirm traffic light is GREEN, select Junior or Adult mode",
+  "Program flow rate & temperature, wait for 'Ready for Use' tick, then apply PPE"
+];
+var setupOrder = [3,0,5,1,4,2];
+
+var willowSteps = [
+  { patient:true, q:"What severity of respiratory distress is Willow in?",
+    opts:["Mild","Moderate","Severe","Life-threatening"], a:1,
+    ex:"Moderate distress — irritable, SpO₂ 88%, moderate subcostal/intercostal recession, tachycardic. NHFT is indicated." },
+  { q:"Calculate Willow's correct starting flow rate (6 kg).",
+    opts:["6 L/min","10 L/min","12 L/min","20 L/min"], a:2,
+    ex:"6 kg × 2 L/kg/min = 12 L/min. Standard starting dose — must be prescribed by the medical officer." },
+  { q:"Which Optiflow Junior cannula for Willow (6 kg, 4 months)?",
+    opts:["Yellow Neonate (Starfish) — 2–8 kg","Purple Infant (Octopus) — 3–18 kg","Green Paediatric (Turtle) — 7–25 kg","Grey Junior (Dolphin) — 12.5–30 kg"], a:1,
+    ex:"Purple Infant (Octopus) for a 6 kg, 4-month-old — Junior mode on Airvo™ 2. The Neonate (Starfish) cannot be used on Airvo™ 2." },
+  { q:"4 hours later: Willow is alert, SpO₂ 99%, RR 32, HR 120, mild WOB, FiO₂ 38%. Has she met weaning criteria?",
+    opts:["No — FiO₂ must be below 30%","No — needs a 6-hour review first","Yes — FiO₂ ≤ 40%, HR/RR normalising, WOB reduced","No — still tachycardic"], a:2,
+    ex:"All weaning criteria met: FiO₂ ≤ 40%, HR trending towards normal, RR improving, WOB reduced. Weaning may begin from 4 hours." },
+  { q:"You're weaning Willow's FiO₂ from 38%. Her SpO₂ drops to 89%. What do you do?",
+    opts:["Continue — a brief dip is expected","Start low-flow O₂ and consider resuming NHFT at 21% FiO₂","Remove NHFT completely — she's ready","Increase flow rate above 12 L/min"], a:1,
+    ex:"If SpO₂ falls below target during weaning, commence low-flow O₂. If WOB increases, resume NHFT at 21% FiO₂. Never wean through deterioration." }
+];
+
+var asthmaSteps = [
+  { type:'intro' },
+  { q:"The doctor has prescribed NHFT after senior review. Calculate Liam's starting flow rate (22 kg).",
+    ctx:"For 16–30 kg children: starting flow is 35 L/min, maximum 40 L/min — Adult mode. (The 2 L/kg/min formula applies only to children under 16 kg.)",
+    opts:["22 L/min","35 L/min","44 L/min","50 L/min"], a:1,
+    ex:"22 kg sits in the 16–30 kg bracket — starting flow is 35 L/min in Adult mode, not the 2 L/kg/min formula. This must be prescribed by the MO." },
+  { q:"Which cannula do you select for Liam (22 kg, 7 years)?",
+    opts:["Purple Infant (Octopus) — 3–18 kg","Green Paediatric (Turtle) — 7–25 kg","Grey Junior (Dolphin) — 12.5–30 kg","Orange Adult Small — >25 kg"], a:2,
+    ex:"Grey Junior (Dolphin): 2–10 yr / 12.5–30 kg, flow range 10–50 L/min in Adult mode. Perfect for 22 kg at 35 L/min." },
+  { q:"Liam is due his hourly Ventolin. He is very anxious and resisting prong removal. Which method is best?",
+    ctx:"Three options: (1) MDI via spacer — remove prongs, best dose reliability. (2) Nebuliser via mask — keep prongs, reduce to 10 L/min FiO₂ 95%. (3) In-line Aerogen nebuliser — Ventolin only, no prong removal needed.",
+    opts:["MDI via spacer — remove prongs briefly","Nebuliser via mask, reduce flow to 10 L/min","In-line Aerogen nebuliser — minimises agitation","Skip the dose — Ventolin doesn't help on NHFT"], a:2,
+    ex:"In-line Aerogen nebuliser is ideal here — Ventolin is the only approved in-line medication, and it avoids removing prongs from an anxious, hypoxic child. If unavailable, nebuliser via mask is next best." },
+  { q:"30 minutes in: SpO₂ 90%, RR 46, HR 158, WOB worsening. FiO₂ has been 45% for 35 minutes. Retrieval is 30 min away. Priority action?",
+    ctx:"Escalation criteria: no clinical improvement within 2 hours, increasing RR/WOB, FiO₂ > 40% for > 30 minutes.",
+    opts:["Increase NHFT to maximum and wait for retrieval","Notify the treating doctor — escalation criteria met, consider MET call","Give another Ventolin neb and reassess in 30 minutes","Reduce flow as Liam seems more distressed"], a:1,
+    ex:"Escalation criteria are clearly met. Notify the doctor immediately. With a deteriorating child and retrieval 30 minutes away, a MET call may be needed. Early escalation saves lives — don't wait." },
+  { q:"The doctor arrives. Liam suddenly goes very quiet — his wheeze has stopped and he looks exhausted. What does this mean?",
+    opts:["He is improving — wheeze stopping is a good sign","He is tired — expected with magnesium","Silent chest — medical emergency indicating near-absent gas exchange. Call for help immediately.","He has fallen asleep — reassess in 10 minutes"], a:2,
+    ex:"SILENT CHEST = EMERGENCY. A previously wheezing child who goes quiet is not improving — they have exhausted their respiratory muscles and gas exchange is critically reduced. Call for help immediately." },
+  { q:"Your immediate action for Liam with a silent chest?",
+    opts:["Increase FiO₂ to 100% and continue NHFT","Remove NHFT, activate MET/Code Blue, start bag-mask ventilation with PEEP","Recheck SpO₂ and document, update retrieval","Give salbutamol in-line while waiting"], a:1,
+    ex:"Remove NHFT, call MET/Code Blue, start bag-mask ventilation with PEEP immediately. This is your bridge to definitive airway management. Get help — do not attempt this alone." }
+];
+
+var cannulaQs = [
+  { q:"A 2.5 kg neonate, 35 weeks corrected age. Which cannula?",
+    opts:["Yellow Neonate (Starfish)","Purple Infant (Octopus)","Green Paediatric (Turtle)","Grey Junior (Dolphin)"], a:0,
+    ex:"Starfish (Yellow, Neonate): 32 wk–6 mo / 2–8 kg. Important: do NOT use the Neonate (Starfish) prongs on the Airvo™ 2." },
+  { q:"A 14 kg, 5-year-old with pneumonia needs 30 L/min. Which cannula?",
+    opts:["Purple Infant (Octopus)","Yellow Neonate (Starfish)","Green Paediatric (Turtle)","Grey Junior (Dolphin)"], a:3,
+    ex:"Junior (Dolphin, Grey): 2–10 yr / 12.5–30 kg, flow 10–50 L/min. Used in Adult mode on Airvo™ 2." },
+  { q:"A 5 kg, 2-month-old is on NHFT in Adult mode. Is this correct?",
+    opts:["Yes — Adult mode handles all flow rates","No — an Infant cannula must use Junior mode","Yes — as long as flow is kept low","No — this baby needs a dedicated Neonate device"], a:1,
+    ex:"A 5 kg infant uses the Purple Infant (Octopus) in Junior mode. Adult mode is only for Junior (Dolphin) and Adult cannulae. Incorrect mode triggers alarms and interrupts flow." },
+  { q:"A 20 kg, 6-year-old. Which cannula?",
+    opts:["Grey Junior (Dolphin)","Green Paediatric (Turtle)","Orange Adult Small","Purple Infant (Octopus)"], a:1,
+    ex:"Paediatric (Turtle, Green): 1–6 yr / 7–25 kg, flow 2–25 L/min. Junior mode on Airvo™ 2. Perfect fit for a 20 kg 6-year-old." },
+  { q:"A 28 kg, 9-year-old needs 40 L/min. Which cannula and mode?",
+    opts:["Green Paediatric (Turtle), Junior mode","Grey Junior (Dolphin), Adult mode","Orange Adult Small, Adult mode","Purple Infant (Octopus), Junior mode"], a:1,
+    ex:"Junior (Dolphin, Grey): 12.5–30 kg, flow 10–50 L/min in Adult mode. Handles 40 L/min for this weight and age." }
+];
+
+/* ─── HELPERS ─── */
+function rl(n) {
+  n = Math.max(0, Math.min(3, n));
+  return '❤️'.repeat(n) + '🖤'.repeat(3 - n);
+}
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function goHome() { showPage('home'); }
+function launch(mode) {
+  currentMode = mode;
+  if (mode==='quiz') startQuiz();
+  else if (mode==='setup') startSetup();
+  else if (mode==='scenario') startScenario();
+  else if (mode==='asthma') startAsthma();
+  else if (mode==='cannula') startCannula();
+}
+function restartCurrent() { launch(currentMode); }
+
+/* ─── QUIZ ─── */
+function startQuiz() {
+  qIdx=0; qScore=0; qLives=3;
+  showPage('quiz'); renderQ();
+}
+function renderQ() {
+  var q = quizQs[qIdx];
+  document.getElementById('q-score').textContent = qScore;
+  document.getElementById('q-lives').textContent = rl(qLives);
+  document.getElementById('q-prog').style.width = (((qIdx+1)/quizQs.length)*100)+'%';
+  document.getElementById('q-counter').textContent = 'Question '+(qIdx+1)+' of '+quizQs.length;
+  var pat = document.getElementById('q-patient');
+  if (q.patient) {
+    pat.style.display = 'block';
+    pat.innerHTML = '<div class="patient-name">🏥 '+q.patient.name+'</div><div class="vitals-row">'+
+      q.patient.vitals.map(function(v){ return '<span class="vbadge vb-'+v[1]+'">'+v[0]+'</span>'; }).join('')+'</div>';
+  } else { pat.style.display='none'; }
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-opts').innerHTML = q.opts.map(function(o,i){
+    return '<button class="opt" onclick="ansQ('+i+')">'+o+'</button>';
+  }).join('');
+  document.getElementById('q-feedback').className = 'feedback';
+  document.getElementById('q-next').className = 'continue-btn';
+}
+function ansQ(i) {
+  var q = quizQs[qIdx];
+  var opts = document.querySelectorAll('#q-opts .opt');
+  opts.forEach(function(b){ b.disabled=true; });
+  var fb = document.getElementById('q-feedback');
+  if (i===q.a) {
+    opts[i].classList.add('correct'); qScore+=10;
+    fb.className='feedback correct show'; fb.textContent='✅ Correct! '+q.ex;
+  } else {
+    opts[i].classList.add('wrong'); opts[q.a].classList.add('correct'); qLives--;
+    fb.className='feedback wrong show'; fb.textContent='❌ Not quite. '+q.ex;
+  }
+  document.getElementById('q-score').textContent=qScore;
+  document.getElementById('q-lives').textContent=rl(qLives);
+  var nb=document.getElementById('q-next'); nb.className='continue-btn show';
+  if (qLives<=0||qIdx>=quizQs.length-1) nb.textContent='See results';
+  else nb.textContent='Next question →';
+}
+function nextQ() {
+  if (qLives<=0||qIdx>=quizQs.length-1){ endGame('quiz'); return; }
+  qIdx++; renderQ();
+}
+
+/* ─── SETUP ─── */
+function startSetup() {
+  suFilled = new Array(6).fill(null);
+  suSelected=null; suSelectedStep=null;
+  showPage('setup');
+  document.getElementById('su-count').textContent='0';
+  var sh='';
+  for(var i=0;i<6;i++) sh+='<div class="slot-box" id="su-slot-'+i+'" onclick="fillSlot('+i+')"><span class="slot-num">'+(i+1)+'</span><span class="slot-txt" id="su-stxt-'+i+'">Tap a tile below, then tap here</span></div>';
+  document.getElementById('su-slots').innerHTML=sh;
+  var shuffled=[3,0,5,1,4,2];
+  document.getElementById('su-tiles').innerHTML=shuffled.map(function(si,ti){
+    return '<button class="tile-chip" id="su-tile-'+ti+'" onclick="selectTile('+ti+','+si+')">'+setupSteps[si].slice(0,42)+'…</button>';
+  }).join('');
+  document.getElementById('su-feedback').className='feedback';
+  document.getElementById('su-check').style.display='inline-block';
+  document.getElementById('su-retry').style.display='none';
+  document.getElementById('su-home').style.display='none';
+}
+function selectTile(ti,si) {
+  document.querySelectorAll('.tile-chip').forEach(function(t){ t.classList.remove('selected'); });
+  suSelected=ti; suSelectedStep=si;
+  document.getElementById('su-tile-'+ti).classList.add('selected');
+}
+function fillSlot(si) {
+  if (suSelected===null) return;
+  if (suFilled[si]!==null) {
+    document.getElementById('su-tile-'+suFilled[si].ti).classList.remove('used');
+    document.getElementById('su-tile-'+suFilled[si].ti).classList.remove('selected');
+  }
+  suFilled[si]={ti:suSelected,si:suSelectedStep};
+  var el=document.getElementById('su-slot-'+si);
+  el.className='slot-box filled';
+  document.getElementById('su-stxt-'+si).textContent=setupSteps[suSelectedStep].slice(0,48)+'…';
+  document.getElementById('su-tile-'+suSelected).classList.add('used');
+  document.getElementById('su-tile-'+suSelected).classList.remove('selected');
+  suSelected=null; suSelectedStep=null;
+  document.getElementById('su-count').textContent=suFilled.filter(function(f){return f!==null;}).length;
+}
+function checkSetup() {
+  if (suFilled.filter(function(f){return f!==null;}).length<6) {
+    var fb=document.getElementById('su-feedback'); fb.className='feedback wrong show';
+    fb.textContent='Fill all 6 steps first — tap a tile, then tap a step slot.'; return;
+  }
+  var correct=0;
+  for(var i=0;i<6;i++) {
+    var el=document.getElementById('su-slot-'+i);
+    if (suFilled[i]&&suFilled[i].si===i){ el.className='slot-box slot-ok'; correct++; }
+    else el.className='slot-box slot-bad';
+  }
+  var fb=document.getElementById('su-feedback');
+  if(correct===6){ fb.className='feedback correct show'; fb.textContent='🎉 Perfect order! The correct sequence: Assemble chamber → spike water bag → connect circuit tubing → attach prongs → power on & set mode → program settings & apply PPE.'; }
+  else { fb.className='feedback wrong show'; fb.textContent='❌ '+correct+'/6 in the right place (green = correct, red = wrong). Hint: Water and chamber setup comes first, then the circuit, then the device settings.'; }
+  document.getElementById('su-check').style.display='none';
+  document.getElementById('su-retry').style.display='inline-block';
+  document.getElementById('su-home').style.display='inline-block';
+}
+function resetSetup() { startSetup(); }
+
+/* ─── WILLOW ─── */
+function startScenario() {
+  scIdx=0; scScore=0; scLives=3;
+  showPage('scenario'); renderSc();
+}
+function renderSc() {
+  document.getElementById('sc-score').textContent=scScore;
+  document.getElementById('sc-lives').textContent=rl(scLives);
+  document.getElementById('sc-prog').style.width=((scIdx/willowSteps.length)*100)+'%';
+  var s=willowSteps[scIdx];
+  document.getElementById('sc-feedback').className='feedback';
+  document.getElementById('sc-next').className='continue-btn';
+  var html='<div class="scenario-tag tag-teal">🍼 Willow — 4 months, 6 kg</div>';
+  if(s.patient) html+='<div class="patient-block blue-accent"><div class="patient-name">🍼 Willow — 4 months, 6 kg</div><div style="font-size:13px;color:var(--gray-500);margin-bottom:6px;">3 days cough, rhinorrhoea, lethargic, can\'t finish bottles</div><div class="vitals-row"><span class="vbadge vb-red">SpO₂ 88%</span><span class="vbadge vb-red">RR 58</span><span class="vbadge vb-red">HR 160</span><span class="vbadge vb-amber">Moderate subcostal & intercostal recession</span></div></div>';
+  html+='<div class="question-text">'+s.q+'</div>';
+  html+='<div class="options-list">'+s.opts.map(function(o,i){ return '<button class="opt" onclick="ansSc('+i+')">'+o+'</button>'; }).join('')+'</div>';
+  document.getElementById('sc-content').innerHTML=html;
+}
+function ansSc(i) {
+  var s=willowSteps[scIdx];
+  var opts=document.querySelectorAll('#sc-content .opt'); opts.forEach(function(b){b.disabled=true;});
+  var fb=document.getElementById('sc-feedback');
+  if(i===s.a){ opts[i].classList.add('correct'); scScore+=10; fb.className='feedback correct show'; fb.textContent='✅ Correct! '+s.ex; }
+  else { opts[i].classList.add('wrong'); opts[s.a].classList.add('correct'); scLives--; fb.className='feedback wrong show'; fb.textContent='❌ Not quite. '+s.ex; }
+  document.getElementById('sc-score').textContent=scScore;
+  document.getElementById('sc-lives').textContent=rl(scLives);
+  var nb=document.getElementById('sc-next'); nb.className='continue-btn show';
+  if(scLives<=0||scIdx>=willowSteps.length-1) nb.textContent='See results'; else nb.textContent='Continue →';
+}
+function nextSc() {
+  if(scLives<=0||scIdx>=willowSteps.length-1){endGame('scenario');return;}
+  scIdx++; renderSc();
+}
+
+/* ─── ASTHMA ─── */
+function startAsthma() {
+  asIdx=0; asScore=0; asLives=3;
+  showPage('asthma'); renderAs();
+}
+function renderAs() {
+  document.getElementById('as-score').textContent=asScore;
+  document.getElementById('as-lives').textContent=rl(asLives);
+  document.getElementById('as-prog').style.width=((asIdx/asthmaSteps.length)*100)+'%';
+  document.getElementById('as-counter').textContent='Step '+(asIdx+1)+' of '+asthmaSteps.length;
+  document.getElementById('as-feedback').className='feedback';
+  document.getElementById('as-next').className='continue-btn coral-btn';
+  var s=asthmaSteps[asIdx]; var html='';
+  if(s.type==='intro') {
+    html='<div class="scenario-tag tag-coral">🚁 Liam — 7 years, 22 kg · Severe asthma</div>';
+    html+='<div class="patient-block coral-accent"><div class="patient-name">😟 Liam — 7 years old, 22 kg</div><div style="font-size:13px;color:var(--gray-500);margin-bottom:8px;">Known asthmatic. Woke 2am with wheeze, not responding to home Ventolin puffer.<br>Has received: 3× salbutamol nebs, IV hydrocortisone, IV magnesium infusion.</div><div class="vitals-row"><span class="vbadge vb-red">SpO₂ 91% on 8L mask</span><span class="vbadge vb-red">RR 42</span><span class="vbadge vb-red">HR 148</span><span class="vbadge vb-amber">Severe intercostal recession</span><span class="vbadge vb-amber">Audible wheeze</span><span class="vbadge vb-blue">Retrieval ETA 60 min</span></div></div>';
+    html+='<div class="retrieval-banner">🚁 Retrieval team activated — ETA 60 minutes. Your job: keep Liam stable and monitor closely until they arrive.</div>';
+    html+='<div class="question-text">The treating doctor asks you to commence NHFT. What is important to know about NHFT and asthma?</div>';
+    html+='<div class="options-list"><button class="opt" onclick="ansAs(0,0,\'✅ Correct. NHFT is controversial in asthma — it does not treat bronchospasm. It may provide some supportive benefit but requires senior medical approval. It must never replace bronchodilator therapy.\',\'❌ NHFT is not routine in asthma and does not treat bronchospasm. Senior approval is required before use.\')">NHFT is not routinely recommended in asthma — senior consult required before use</button><button class="opt" onclick="ansAs(1,0,\'✅ Correct. NHFT is controversial in asthma — it does not treat bronchospasm. It may provide some supportive benefit but requires senior medical approval. It must never replace bronchodilator therapy.\',\'❌ NHFT is not routine in asthma and does not treat bronchospasm. Senior approval is required before use.\')">NHFT is first-line for asthma just like bronchiolitis</button><button class="opt" onclick="ansAs(2,0,\'✅ Correct. NHFT is controversial in asthma — it does not treat bronchospasm. It may provide some supportive benefit but requires senior medical approval. It must never replace bronchodilator therapy.\',\'❌ NHFT is not routine in asthma and does not treat bronchospasm. Senior approval is required before use.\')">NHFT is always contraindicated in asthma</button><button class="opt" onclick="ansAs(3,0,\'✅ Correct. NHFT is controversial in asthma — it does not treat bronchospasm. It may provide some supportive benefit but requires senior medical approval. It must never replace bronchodilator therapy.\',\'❌ NHFT is not routine in asthma and does not treat bronchospasm. Senior approval is required before use.\')">NHFT replaces Ventolin in severe asthma</button></div>';
+  } else {
+    if(s.ctx) html+='<div class="context-note">📋 '+s.ctx+'</div>';
+    html+='<div class="question-text">'+s.q+'</div>';
+    html+='<div class="options-list">'+s.opts.map(function(o,i){
+      return '<button class="opt" onclick="ansAs('+i+','+s.a+','+JSON.stringify('✅ '+s.ex)+','+JSON.stringify('❌ '+s.ex)+')">'+o+'</button>';
+    }).join('')+'</div>';
+  }
+  document.getElementById('as-content').innerHTML=html;
+}
+function ansAs(i,correct,good,bad) {
+  var opts=document.querySelectorAll('#as-content .opt'); opts.forEach(function(b){b.disabled=true;});
+  var fb=document.getElementById('as-feedback');
+  if(i===correct){ opts[i].classList.add('correct'); asScore+=10; fb.className='feedback correct show'; fb.textContent=good; }
+  else { opts[i].classList.add('wrong'); if(opts[correct]) opts[correct].classList.add('correct'); asLives--; fb.className='feedback wrong show'; fb.textContent=bad; }
+  document.getElementById('as-score').textContent=asScore;
+  document.getElementById('as-lives').textContent=rl(asLives);
+  var nb=document.getElementById('as-next'); nb.className='continue-btn coral-btn show';
+  if(asLives<=0||asIdx>=asthmaSteps.length-1) nb.textContent='See results'; else nb.textContent='Continue →';
+}
+function nextAs() {
+  if(asLives<=0||asIdx>=asthmaSteps.length-1){endGame('asthma');return;}
+  asIdx++; renderAs();
+}
+
+/* ─── CANNULA ─── */
+function startCannula() {
+  cnIdx=0; cnScore=0; showPage('cannula'); renderCn();
+}
+function renderCn() {
+  var q=cannulaQs[cnIdx];
+  document.getElementById('cn-score').textContent=cnScore+'/'+cannulaQs.length;
+  document.getElementById('cn-counter').textContent='Patient '+(cnIdx+1)+' of '+cannulaQs.length;
+  document.getElementById('cn-q').textContent=q.q;
+  document.getElementById('cn-opts').innerHTML=q.opts.map(function(o,i){
+    return '<button class="opt" onclick="ansCn('+i+')">'+o+'</button>';
+  }).join('');
+  document.getElementById('cn-feedback').className='feedback';
+  document.getElementById('cn-next').className='continue-btn';
+  document.getElementById('cn-end').style.display='none';
+}
+function ansCn(i) {
+  var q=cannulaQs[cnIdx]; var opts=document.querySelectorAll('#cn-opts .opt'); opts.forEach(function(b){b.disabled=true;});
+  var fb=document.getElementById('cn-feedback');
+  if(i===q.a){ opts[i].classList.add('correct'); cnScore++; fb.className='feedback correct show'; fb.textContent='✅ '+q.ex; }
+  else { opts[i].classList.add('wrong'); opts[q.a].classList.add('correct'); fb.className='feedback wrong show'; fb.textContent='❌ '+q.ex; }
+  document.getElementById('cn-score').textContent=cnScore+'/'+cannulaQs.length;
+  if(cnIdx>=cannulaQs.length-1){ document.getElementById('cn-next').className='continue-btn'; document.getElementById('cn-end').style.display='inline-block'; }
+  else { document.getElementById('cn-next').className='continue-btn show'; }
+}
+function nextCn() { cnIdx++; renderCn(); }
+
+/* ─── END ─── */
+function endGame(mode) {
+  showPage('end');
+  var medal,title,score,msg,cls;
+  if(mode==='quiz'){
+    var p=qScore/(quizQs.length*10);
+    medal=p>=0.8?'🏆':p>=0.5?'💪':'📚';
+    title=p>=0.8?'High Flow Hero!':p>=0.5?'Good effort!':'Keep studying!';
+    score=qScore+'/'+(quizQs.length*10)+' pts'; cls='teal';
+    msg=p>=0.8?'Outstanding — you know your NHFT inside out. Willow is in safe hands.':p>=0.5?'Solid effort. Review escalation criteria and weaning steps and try again.':'Don\'t worry — every expert was once a new grad! Go back to the education package and try again.';
+  } else if(mode==='scenario'){
+    var p2=scScore/(willowSteps.length*10);
+    medal=p2>=0.8?'🍼':'📖';
+    title=p2>=0.8?'Willow is thriving!':'Willow needs a better nurse!';
+    score=scScore+'/'+(willowSteps.length*10)+' pts'; cls='teal';
+    msg=p2>=0.8?'You made all the right calls from admission through to weaning. Clinical decision-making on point.':'Review Willow\'s case in Section 11 of the education package — focus on flow calculations and weaning criteria.';
+  } else if(mode==='asthma'){
+    var p3=asScore/(asthmaSteps.length*10);
+    medal=p3>=0.8?'🚁':p3>=0.5?'🫁':'📚';
+    title=p3>=0.8?'Liam made it to retrieval!':p3>=0.5?'Close call for Liam...':'Liam needed a better nurse!';
+    score=asScore+'/'+(asthmaSteps.length*10)+' pts'; cls='coral';
+    msg=p3>=0.8?'Outstanding. You knew NHFT\'s limits in asthma, administered Ventolin safely, escalated early, and recognised a silent chest. Retrieval was impressed.':p3>=0.5?'Good instincts — but review escalation criteria and the silent chest emergency. In severe asthma, early escalation saves lives.':'Severe asthma is high stakes. Review the special considerations in Section 3.3 and the silent chest emergency response, then try again.';
+  } else {
+    var p4=cnScore/cannulaQs.length;
+    medal=p4>=0.8?'🐬':p4>=0.5?'🐙':'🐢';
+    title=p4>=0.8?'Cannula champion!':p4>=0.5?'Getting there!':'Review the prong guide!';
+    score=cnScore+'/'+cannulaQs.length; cls='teal';
+    msg='Check the Optiflow Junior interface selection table in Section 5.1 of the education package for a refresher on cannula sizes, weight ranges, and Airvo modes.';
+  }
+  document.getElementById('end-medal').textContent=medal;
+  document.getElementById('end-title').textContent=title;
+  document.getElementById('end-score').textContent=score;
+  document.getElementById('end-score').className='end-score '+cls;
+  document.getElementById('end-msg').textContent=msg;
+}
+</script>
+</body>
+</html>
